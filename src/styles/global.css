@@ -30,7 +30,8 @@
   --color-link-hover: #fecaca;
   --color-string: #fca5a5;
 
-  --container-page: 1200px;
+  /* 1200px de contenu + 2 × 32px de padding (la maquette est en content-box) */
+  --container-page: 1264px;
 }
 
 @layer base {
@@ -132,6 +133,11 @@
     animation: blink 1.1s steps(1) infinite;
   }
 
+  /* Hero : apparition au chargement, en CSS pur (ne dépend pas du JS, ne retarde pas le LCP) */
+  .rise {
+    animation: rise 0.7s ease-out both;
+  }
+
   /* Apparition au scroll : masqué uniquement si le JS est actif (classe .js posée dans <head>) */
   .js .reveal {
     opacity: 0;
@@ -147,6 +153,13 @@
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
 @keyframes blink {
   50% {
     opacity: 0;
@@ -158,7 +171,8 @@
     scroll-behavior: auto;
   }
 
-  .blink {
+  .blink,
+  .rise {
     animation: none;
   }
 

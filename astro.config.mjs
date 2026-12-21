@@ -8,6 +8,10 @@ export default defineConfig({
   site: 'https://yssnogood.github.io',
   base: '/Portefolio',
   trailingSlash: 'always',
+  build: {
+    // Le CSS (~12 ko) est inliné pour ne pas bloquer le premier rendu.
+    inlineStylesheets: 'always',
+  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="mx-auto max-w-page px-8 pt-[100px]" aria-labelledby="contact-title">
+  <div
+    class="reveal grid-bg flex flex-wrap items-center justify-between gap-9 rounded-3xl border border-white/[0.09] bg-card p-[clamp(36px,6vw,72px)]"
+  >
+    <div class="min-w-0 flex-[1_1_420px]">
+      <p class="section-label">05 / contact</p>
+      <h2
+        id="contact-title"
+        class="mt-[10px] mb-3 font-display text-[length:clamp(32px,4vw,52px)] leading-[1.1] font-bold tracking-[-0.02em]"
+      >
+        Travaillons ensemble.
+      </h2>
+      <p class="text-[17px] text-muted">Un projet, une collaboration ou une question ? Écris-moi, je réponds vite.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href={`mailto:${site.email}`} class="btn-solid px-6 py-[14px]">{site.email}</a>
+      <a href={site.linkedin} class="btn px-6 py-[14px]">LinkedIn</a>
+    </div>
+  </div>
+</section>

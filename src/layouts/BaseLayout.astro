@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
 import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import spaceGroteskLatin500 from '@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2?url';
 import spaceGroteskLatin700 from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
+import jetbrainsLatin400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 import { site, withBase } from '../data/site';
 
 interface Props {
@@ -28,6 +30,8 @@ const ogImage = new URL(withBase('og-image.png'), Astro.site);
     <link rel="sitemap" href={withBase('sitemap-index.xml')} />
     <link rel="preload" href={interLatin400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={spaceGroteskLatin700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spaceGroteskLatin500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jetbrainsLatin400} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
