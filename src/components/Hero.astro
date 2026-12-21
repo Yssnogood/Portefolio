@@ -29,7 +29,13 @@ const iconBtn = 'btn flex size-[52px] items-center justify-center';
         <a href="#projets" class="btn-solid px-6 py-[14px]">Voir mes projets</a>
         <a href="#contact" class="btn px-6 py-[14px]">Me contacter</a>
         <a href={site.github} class={iconBtn} aria-label="GitHub"><Icon name="github" /></a>
-        <a href={site.linkedin} class={iconBtn} aria-label="LinkedIn"><Icon name="linkedin" /></a>
+        {
+          site.linkedin && (
+            <a href={site.linkedin} class={iconBtn} aria-label="LinkedIn">
+              <Icon name="linkedin" />
+            </a>
+          )
+        }
       </div>
     </div>
     <CodeWindow class="rise" />

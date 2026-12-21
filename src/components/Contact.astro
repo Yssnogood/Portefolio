@@ -18,7 +18,13 @@ import { site } from '../data/site';
     </div>
     <div class="flex flex-wrap gap-3">
       <a href={`mailto:${site.email}`} class="btn-solid px-6 py-[14px]">{site.email}</a>
-      <a href={site.linkedin} class="btn px-6 py-[14px]">LinkedIn</a>
+      {
+        site.linkedin && (
+          <a href={site.linkedin} class="btn px-6 py-[14px]">
+            LinkedIn
+          </a>
+        )
+      }
     </div>
   </div>
 </section>
