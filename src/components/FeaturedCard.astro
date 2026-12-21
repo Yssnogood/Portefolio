@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { name, label, description, role, tags, image, imageAlt, repo, demo } = Astro.props.project.data;
+---
+
+<article class="card overflow-hidden rounded-[20px] bg-card">
+  {
+    image && (
+      <Image
+        src={image}
+        alt={imageAlt ?? `Capture de ${name}`}
+        widths={[400, 600, 800, 1200]}
+        sizes="(min-width: 1264px) 588px, (min-width: 768px) calc(50vw - 46px), calc(100vw - 66px)"
+        class="block aspect-[16/8] w-full border-b border-white/[0.06] object-cover"
+      />
+    )
+  }
+  <div class="flex flex-col gap-3 p-7">
+    {label && <span class="self-start font-mono text-[12px] text-muted">{label}</span>}
+    <h3 class="font-display text-[26px] font-bold">{name}</h3>
+    <p class="text-muted">
+      {description}
+      {role && ` Mon rôle : ${role}.`}
+    </p>
+    <ul class="flex flex-wrap gap-2" aria-label="Technologies">
+      {tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+    <div class="flex gap-[22px] text-[15px] font-semibold">
+      <a href={repo}>Voir le code<span class="sr-only"> de {name}</span> <span aria-hidden="true">→</span></a>
+      {
+        demo && (
+          <a href={demo} class="text-soft">
+            Démo live<span class="sr-only"> de {name}</span> <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

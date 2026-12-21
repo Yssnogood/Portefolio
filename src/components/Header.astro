@@ -1,0 +1,20 @@
+---
+const links = [
+  { href: '#projets', label: 'Projets' },
+  { href: '#competences', label: 'Compétences' },
+  { href: '#parcours', label: 'Parcours' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="sticky top-0 z-10 border-b border-white/[0.07] bg-[rgba(10,10,12,0.82)] backdrop-blur-[12px]">
+  <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-8 py-[14px]">
+    <a href="#top" class="font-mono text-[15px] font-medium text-ink hover:text-ink">
+      antoine<span class="text-accent">.</span>morlay
+    </a>
+    <nav aria-label="Navigation principale" class="flex flex-wrap gap-7 text-[14px] max-sm:order-last max-sm:w-full max-sm:justify-between max-sm:gap-x-4">
+      {links.map((link) => <a href={link.href} class="text-soft hover:text-ink">{link.label}</a>)}
+    </nav>
+    <a class="btn px-[18px] py-[10px] text-[14px]" href="#contact">Me contacter</a>
+  </div>
+</header>

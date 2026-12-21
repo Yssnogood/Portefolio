@@ -1,0 +1,54 @@
+---
+import { experience, formation, type TimelineEntry } from '../data/parcours';
+
+const columns: { title: string; entries: TimelineEntry[] }[] = [
+  { title: 'Expérience', entries: experience },
+  { title: 'Formation', entries: formation },
+];
+---
+
+<section id="parcours" class="mx-auto max-w-page px-8 pt-[100px] pb-10" aria-labelledby="parcours-title">
+  <div class="reveal">
+    <p class="section-label">04 / parcours</p>
+    <h2
+      id="parcours-title"
+      class="mt-[10px] mb-10 font-display text-[length:clamp(30px,3.4vw,40px)] font-bold tracking-[-0.02em]"
+    >
+      D'où je viens
+    </h2>
+  </div>
+  <div class="flex flex-wrap gap-14">
+    {
+      columns.map((column) => (
+        <div class="reveal min-w-0 flex-[1_1_440px]">
+          <h3 class="mb-6 font-display text-[15px] font-semibold tracking-[0.08em] text-soft uppercase">
+            {column.title}
+          </h3>
+          <ol class="ml-[6px] flex flex-col border-l border-white/[0.12]">
+            {column.entries.map((entry, i) => (
+              <li class:list={['relative pl-8', i === column.entries.length - 1 ? 'pb-2' : 'pb-[34px]']}>
+                <span
+                  class:list={[
+                    'absolute top-[7px] -left-[6px] size-[11px] rounded-full',
+                    entry.highlight ? 'bg-accent' : 'bg-[#52525b]',
+                  ]}
+                  aria-hidden="true"
+                />
+                <p class="font-mono text-[13px] text-muted">{entry.period}</p>
+                <h4 class="mt-[2px] font-display text-[21px] leading-[1.3] font-semibold">{entry.title}</h4>
+                <p class="text-[15px] text-soft">{entry.place}</p>
+                {entry.items && entry.items.length > 0 && (
+                  <ul class="mt-2 list-disc pl-[18px] text-[15px] text-muted">
+                    {entry.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+  </div>
+</section>

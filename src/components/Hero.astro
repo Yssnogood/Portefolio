@@ -1,0 +1,43 @@
+---
+import CodeWindow from './CodeWindow.astro';
+import Icon from './Icons.astro';
+import { site } from '../data/site';
+
+const iconBtn = 'btn flex size-[52px] items-center justify-center';
+---
+
+<section id="top" class="grid-bg border-b border-white/[0.07]" aria-labelledby="hero-title">
+  <div class="mx-auto flex max-w-page flex-wrap items-center gap-14 px-8 pt-[120px] pb-[110px]">
+    <div class="rise min-w-0 flex-[999_1_560px]">
+      <p class="mb-5 font-mono text-[14px] text-muted">
+        ~/portfolio $ whoami<span class="blink text-accent" aria-hidden="true">_</span>
+      </p>
+      <h1
+        id="hero-title"
+        class="font-display text-[length:clamp(48px,7vw,88px)] leading-[1.02] font-bold tracking-[-0.03em]"
+      >
+        Antoine Morlay<span class="text-accent">.</span>
+      </h1>
+      <p class="mt-[18px] font-display text-[length:clamp(22px,2.6vw,30px)] font-medium text-soft">
+        Développeur full stack. Je construis des applis web, des jeux et des bots.
+      </p>
+      <p class="mt-5 max-w-[600px] text-[17px] text-muted">
+        Développeur en alternance chez NIU Ingénierie et étudiant à Zone01 Rouen. Passionné par le Go, le web temps
+        réel et tout ce qui rend la vie plus simple, comme coder un bot pour ne plus faire la même chose deux fois.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-[14px]">
+        <a href="#projets" class="btn-solid px-6 py-[14px]">Voir mes projets</a>
+        <a href="#contact" class="btn px-6 py-[14px]">Me contacter</a>
+        <a href={site.github} class={iconBtn} aria-label="GitHub"><Icon name="github" /></a>
+        {
+          site.linkedin && (
+            <a href={site.linkedin} class={iconBtn} aria-label="LinkedIn">
+              <Icon name="linkedin" />
+            </a>
+          )
+        }
+      </div>
+    </div>
+    <CodeWindow class="rise" />
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const kw = 'text-link';
+const str = 'text-string';
+---
+
+<figure
+  class:list={[
+    'box-content min-w-0 flex-[1_1_340px] overflow-hidden rounded-2xl border border-white/[0.09] bg-card font-mono text-[13.5px]',
+    className,
+  ]}
+  aria-label="Fiche développeur écrite en Go"
+>
+  <div class="flex gap-2 border-b border-white/[0.07] px-4 py-[14px]" aria-hidden="true">
+    <span class="size-[11px] rounded-full bg-[#3f3f46]"></span>
+    <span class="size-[11px] rounded-full bg-[#3f3f46]"></span>
+    <span class="size-[11px] rounded-full bg-accent"></span>
+    <span class="ml-2 text-[12px] text-faint">antoine.go</span>
+  </div>
+  <div class="px-[22px] py-5 leading-[1.85] text-soft">
+    <div><span class={kw}>type</span> Dev <span class={kw}>struct</span> {'{'}</div>
+    <div class="pl-[22px]">Stack []string</div>
+    <div class="pl-[22px]">Focus string</div>
+    <div class="pl-[22px]">Dispo bool</div>
+    <div>{'}'}</div>
+    <div class="mt-[10px]">antoine := Dev{'{'}</div>
+    <div class="pl-[22px]">Stack: {'{'}<span class={str}>"Go"</span>, <span class={str}>"JS"</span>, <span class={str}>"Python"</span>{'}'},</div>
+    <div class="pl-[22px]">Focus: <span class={str}>"web temps réel"</span>,</div>
+    <div class="pl-[22px]">Dispo: <span class={kw}>true</span>,</div>
+    <div>{'}'}</div>
+  </div>
+</figure>

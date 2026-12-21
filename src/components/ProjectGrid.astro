@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+const filters = ['Tous', 'Web', 'Jeux', 'Bots'];
+---
+
+<section class="mx-auto max-w-page px-8 pt-[70px] pb-10" aria-labelledby="atelier-title">
+  <div class="reveal mb-7 flex flex-wrap items-end justify-between gap-5">
+    <div>
+      <p class="section-label">02 / tous les projets</p>
+      <h2
+        id="atelier-title"
+        class="mt-[10px] font-display text-[length:clamp(30px,3.4vw,40px)] font-bold tracking-[-0.02em]"
+      >
+        Le reste de l'atelier
+      </h2>
+    </div>
+    <div class="project-filters flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets par catégorie">
+      {
+        filters.map((filter) => (
+          <button
+            type="button"
+            data-filter={filter}
+            aria-pressed={filter === 'Tous' ? 'true' : 'false'}
+            class="min-h-10 cursor-pointer rounded-full border border-white/[0.18] bg-transparent px-4 py-2 font-sans text-[14px] font-semibold text-soft hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-bg"
+          >
+            {filter}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <ul class="reveal grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-5" id="project-grid">
+    {
+      projects.map(({ data }) => (
+        <li data-category={data.category}>
+          <a href={data.repo} class="card flex h-full flex-col overflow-hidden rounded-2xl bg-card text-ink">
+            {data.image && (
+              <Image
+                src={data.image}
+                alt={data.imageAlt ?? `Capture de ${data.name}`}
+                widths={[400, 640, 800]}
+                sizes="(min-width: 1264px) 387px, (min-width: 1064px) calc(33vw - 35px), (min-width: 724px) calc(50vw - 44px), calc(100vw - 66px)"
+                class="block aspect-[16/10] w-full object-cover"
+              />
+            )}
+            <div class="flex flex-col gap-2 px-5 pt-[18px] pb-5">
+              <div class="flex items-baseline justify-between gap-[10px]">
+                <h3 class="font-display text-[20px] font-semibold">{data.name}</h3>
+                <span class="font-mono text-[12px] text-muted">{data.category}</span>
+              </div>
+              <p class="text-[14.5px] leading-[1.5] text-muted">{data.description}</p>
+              <p class="font-mono text-[12px] text-string">{data.tags.join(' · ')}</p>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="sr-only" aria-live="polite" id="project-count"></p>
+</section>
+
+<style>
+  /* Les filtres n'ont de sens qu'avec le JS : sans lui, tous les projets restent affichés. */
+  :global(html:not(.js)) .project-filters {
+    display: none;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLLIElement>('#project-grid > li');
+  const status = document.getElementById('project-count');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      let shown = 0;
+
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      items.forEach((item) => {
+        const visible = filter === 'Tous' || item.dataset.category === filter;
+        item.hidden = !visible;
+        if (visible) shown++;
+      });
+
+      if (status) status.textContent = `${shown} projet${shown > 1 ? 's' : ''} affiché${shown > 1 ? 's' : ''}`;
+    });
+  });
+</script>
